@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="UserService"
+    targetNamespace="urn:UserService"
+    xmlns:tns="urn:UserService"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <types>
+    <xsd:schema targetNamespace="urn:UserService">
+
+      <xsd:complexType name="User">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="nom" type="xsd:string"/>
+          <xsd:element name="prenom" type="xsd:string"/>
+          <xsd:element name="login" type="xsd:string"/>
+          <xsd:element name="role" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="UserArray">
+        <xsd:sequence>
+          <xsd:element name="user" type="tns:User" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="AuthResult">
+        <xsd:sequence>
+          <xsd:element name="success" type="xsd:boolean"/>
+          <xsd:element name="role" type="xsd:string"/>
+          <xsd:element name="id" type="xsd:int"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </types>
+
+  <message name="authenticateIn">
+    <part name="login" type="xsd:string"/>
+    <part name="password" type="xsd:string"/>
+  </message>
+  <message name="authenticateOut">
+    <part name="return" type="tns:AuthResult"/>
+  </message>
+
+  <message name="listUsersIn">
+    <part name="token" type="xsd:string"/>
+  </message>
+  <message name="listUsersOut">
+    <part name="return" type="tns:UserArray"/>
+  </message>
+
+  <message name="addUserIn">
+    <part name="token" type="xsd:string"/>
+    <part name="nom" type="xsd:string"/>
+    <part name="prenom" type="xsd:string"/>
+    <part name="login" type="xsd:string"/>
+    <part name="password" type="xsd:string"/>
+    <part name="role" type="xsd:string"/>
+  </message>
+  <message name="addUserOut">
+    <part name="return" type="xsd:int"/>
+  </message>
+
+  <message name="deleteUserIn">
+    <part name="token" type="xsd:string"/>
+    <part name="id" type="xsd:int"/>
+  </message>
+  <message name="deleteUserOut">
+    <part name="return" type="xsd:boolean"/>
+  </message>
+
+  <message name="modifyUserIn">
+    <part name="token" type="xsd:string"/>
+    <part name="id" type="xsd:int"/>
+    <part name="nom" type="xsd:string"/>
+    <part name="prenom" type="xsd:string"/>
+    <part name="login" type="xsd:string"/>
+    <part name="role" type="xsd:string"/>
+  </message>
+  <message name="modifyUserOut">
+    <part name="return" type="xsd:boolean"/>
+  </message>
+
+  <portType name="UserServicePortType">
+    <operation name="authenticate">
+      <input message="tns:authenticateIn"/>
+      <output message="tns:authenticateOut"/>
+    </operation>
+    <operation name="listUsers">
+      <input message="tns:listUsersIn"/>
+      <output message="tns:listUsersOut"/>
+    </operation>
+    <operation name="addUser">
+      <input message="tns:addUserIn"/>
+      <output message="tns:addUserOut"/>
+    </operation>
+    <operation name="deleteUser">
+      <input message="tns:deleteUserIn"/>
+      <output message="tns:deleteUserOut"/>
+    </operation>
+    <operation name="modifyUser">
+      <input message="tns:modifyUserIn"/>
+      <output message="tns:modifyUserOut"/>
+    </operation>
+  </portType>
+
+  <binding name="UserServiceBinding" type="tns:UserServicePortType">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="authenticate">
+      <soap:operation soapAction="urn:UserService#authenticate"/>
+      <input><soap:body use="literal" namespace="urn:UserService"/></input>
+      <output><soap:body use="literal" namespace="urn:UserService"/></output>
+    </operation>
+    <operation name="listUsers">
+      <soap:operation soapAction="urn:UserService#listUsers"/>
+      <input><soap:body use="literal" namespace="urn:UserService"/></input>
+      <output><soap:body use="literal" namespace="urn:UserService"/></output>
+    </operation>
+    <operation name="addUser">
+      <soap:operation soapAction="urn:UserService#addUser"/>
+      <input><soap:body use="literal" namespace="urn:UserService"/></input>
+      <output><soap:body use="literal" namespace="urn:UserService"/></output>
+    </operation>
+    <operation name="deleteUser">
+      <soap:operation soapAction="urn:UserService#deleteUser"/>
+      <input><soap:body use="literal" namespace="urn:UserService"/></input>
+      <output><soap:body use="literal" namespace="urn:UserService"/></output>
+    </operation>
+    <operation name="modifyUser">
+      <soap:operation soapAction="urn:UserService#modifyUser"/>
+      <input><soap:body use="literal" namespace="urn:UserService"/></input>
+      <output><soap:body use="literal" namespace="urn:UserService"/></output>
+    </operation>
+  </binding>
+
+  <service name="UserService">
+    <port name="UserServicePort" binding="tns:UserServiceBinding">
+      <soap:address location="http://localhost:8002/server.php"/>
+    </port>
+  </service>
+
+</definitions>

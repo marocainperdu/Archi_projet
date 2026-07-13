@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #f7f7f7; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: #1f2933; color: white; padding: 0.75rem 1.5rem; flex-wrap: wrap; }
+.topbar .brand { color: white; font-weight: bold; text-decoration: none; font-size: 1.2rem; }
+.topbar nav a { color: #cbd2d9; text-decoration: none; margin-left: 1rem; }
+.topbar nav a:hover { color: white; }
+.topbar .user { color: #9aa5b1; margin-left: 1rem; }
+main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+.article-card { background: white; border-radius: 6px; padding: 1rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.article-card .meta { color: #666; font-size: 0.9rem; }
+.pagination { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e4e7eb; }
+form label { display: block; margin-bottom: 1rem; }
+form input, form select, form textarea { display: block; width: 100%; padding: 0.5rem; margin-top: 0.25rem; }
+.button, button { background: #1f2933; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+.error { color: #b91c1c; }
+.success { color: #1a7f37; }
+code { background: #eee; padding: 0.2rem 0.4rem; border-radius: 4px; }
